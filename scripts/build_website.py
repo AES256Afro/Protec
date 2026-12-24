@@ -21,7 +21,8 @@ html=html.replace('<body>','<body class="demo"><div class="demo-banner">MOCK FLE
 (OUT/'demo'/'index.html').write_text(html)
 with (OUT/'demo'/'style.css').open('a') as output: output.write('\n.demo-banner{position:sticky;top:0;z-index:50;background:#d4edb4;color:#173726;padding:10px;text-align:center;font-size:14px}.demo-banner a{color:inherit}.demo aside{top:42px}@media(max-width:800px){.demo aside{top:auto}}\n')
 (OUT/'index.html').write_text((ROOT/'website'/'index.html').read_text().replace('<!--VERSION-->',version).replace('<!--REVISION-->',revision[:12]))
-shutil.copyfile(ROOT/'website'/'site.css',OUT/'site.css')
+for name in ('site.css','sitemap.xml','robots.txt'):
+    shutil.copyfile(ROOT/'website'/name,OUT/name)
 manifest={'version':version,'revision':revision,'dashboard_sha256':hashlib.sha256((ROOT/'static'/'app.js').read_bytes()).hexdigest(),'mode':'mock-data-only'}
 (OUT/'release.json').write_text(json.dumps(manifest)+'\n')
 (OUT/'_headers').write_text('/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n  Content-Security-Policy: default-src \'self\'; connect-src \'none\'; frame-ancestors \'none\'; base-uri \'none\'; form-action \'self\'\n  Cache-Control: no-cache\n')
