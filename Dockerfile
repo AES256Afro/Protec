@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM python:3.15-slim
 ARG PROTEC_REVISION=unknown
 LABEL org.opencontainers.image.source="https://github.com/AES256Afro/Protec" \
       org.opencontainers.image.title="Protec" \
